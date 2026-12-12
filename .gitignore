@@ -8,6 +8,7 @@
 /backend/tmp/
 *.test
 *.out
+__debug_bin*
 
 # OS / editor
 .DS_Store
