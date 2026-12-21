@@ -35,7 +35,7 @@ outside BRD Section 4 "Included" is added as a product feature.
   what was built, how it works, patterns used (only if used), backend skills practiced,
   where to learn more, the exercise, and 2 or 3 quick recall questions about earlier days.
   Recalling from memory on later days is what makes the learning stick.
-- Hard bugs use the `diagnosing-bugs` skill in `.claude/skills/`: first build a command
+- Hard bugs use the `diagnosing-bugs` skill in `.agents/skills/`: first build a command
   that fails on the bug, then shrink it, list 3 to 5 testable guesses, and add a
   regression test before the fix.
 - No new planning docs until v0.1.0 ships.

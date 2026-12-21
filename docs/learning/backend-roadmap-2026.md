@@ -112,7 +112,7 @@ which work in any language or stack. Ideas taken from
 | Practice | What it means | Where you practice it | Go deeper |
 | --- | --- | --- | --- |
 | Test-driven development | Write a failing test, make it pass, repeat in small slices. Test behavior through public interfaces, and fake only at system boundaries. | Every daily exercise is red to green | Kent Beck, _Test-Driven Development by Example_ |
-| Disciplined debugging | Build a command that fails on the bug first, then shrink it, list testable guesses, and add a regression test before the fix. | `.claude/skills/diagnosing-bugs` in LedgerFlow | Andreas Zeller, _Why Programs Fail_ |
+| Disciplined debugging | Build a command that fails on the bug first, then shrink it, list testable guesses, and add a regression test before the fix. | `.agents/skills/diagnosing-bugs` in LedgerFlow | Andreas Zeller, _Why Programs Fail_ |
 | Code review | Review two things separately: does it match the spec, and does it follow the standards? Name code smells as judgement calls. | Daily review step in the 10-day plan | Martin Fowler, _Refactoring_ (chapter 3, code smells) |
 | Module design | Deep modules: a small interface that hides a lot of behavior. Put seams where tests and changes need them. | LedgerFlow services, then the Level 3 service boundaries | John Ousterhout, _A Philosophy of Software Design_ |
 | Domain language | One shared set of terms in docs, code, and talk. | BRD §5 Key Terms is LedgerFlow's glossary | Eric Evans, _Domain-Driven Design_ |

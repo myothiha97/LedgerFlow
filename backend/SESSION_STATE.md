@@ -55,7 +55,7 @@ personal account. Everything decided is on disk:
   coverage.
 - `CLAUDE.md`, section "Momentum Mode": how Claude works in this repo now.
 - `docs/learning/backend-roadmap-2026.md`: the learning path after v0.1.0.
-- `.claude/skills/diagnosing-bugs/`: the debugging skill.
+- `.agents/skills/diagnosing-bugs/`: the debugging skill.
 
 These planning changes are not committed yet. First step of the next session: ask the
 owner to approve one `docs:` commit for them. Leave the owner's own files alone
