@@ -22,6 +22,7 @@ The 10-day plan controls the delivery order until v0.1.0 ships.
 ## Current work
 
 - [Current backend state](../backend/SESSION_STATE.md)
+- [Learning notes index](learning/README.md)
 - [Daily lessons](learning/days/)
 - [Backend task files](../backend/tasks/) (historical)
 - [Session history](sessions/)

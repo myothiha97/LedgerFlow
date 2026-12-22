@@ -51,6 +51,10 @@ waits up to 10 seconds for running requests to finish.
   the query string, and config errors never print `DATABASE_URL`.
 - Mutation testing by hand: a reviewer broke the code on purpose. 4 of 6 breaks went
   unnoticed, and tests were added for each one.
+- [Go packages and naming](../go/package-naming.md) explains why `gen/` and `handler/`
+  are separate packages and how to call code across that boundary.
+- [Reading variables in the debugger](../go/debugging.md) explains why `tests` showed
+  garbage values and where to pause in a table test.
 
 ## Where to learn more
 
@@ -76,6 +80,21 @@ Done means: `make check` passes with the test unskipped. With `make dev` running
 
 Hint: the test's fake database fails if the context has no deadline. That is how it
 checks your timeout.
+
+### What the readiness exercise taught
+
+- **Startup and request time.** The router calls `Ready(db)` at startup to create a
+  handler that remembers the database. Gin calls that handler with `c` for each
+  request. The database is available before any request arrives.
+- **Pass the timeout to the operation.** `context.WithTimeout` creates a new context
+  with a deadline. Passing `c` to `Ping` after discarding that new context caused
+  the fake database to report `ping called without a deadline`. Passing `ctx` to
+  `Ping` carries the deadline. `defer cancel()` releases the timer when the handler
+  returns.
+- **An error response includes a status and a body format.** The first failure
+  branch sent `503` with plain JSON. The test expected `application/problem+json`
+  and the stable `unavailable` code. `writeProblem` supplies both, so clients can
+  handle this error the same way as other LedgerFlow API errors.
 
 ## Recall questions
 
