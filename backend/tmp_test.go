@@ -51,8 +51,7 @@ func TestApplyDebit(t *testing.T) {
 	}
 }
 
-// Fails on purpose in ONE subtest ("lowercase with spaces" expects the wrong value).
-// Use it for Rerun Failed: fix the expected value to "USD" and press <leader>tF again.
+// Covers trimming whitespace and converting the code to uppercase.
 func TestNormalizeCurrency(t *testing.T) {
 	tests := []struct {
 		name string
@@ -60,7 +59,7 @@ func TestNormalizeCurrency(t *testing.T) {
 		want string
 	}{
 		{"already upper", "EUR", "EUR"},
-		{"lowercase with spaces", "  usd ", "usd"}, // wrong on purpose: should be "USD"
+		{"lowercase with spaces", "  usd ", "USD"},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -71,11 +70,10 @@ func TestNormalizeCurrency(t *testing.T) {
 	}
 }
 
-// Fails on purpose (top-level, no subtests).
 func TestRejectsZeroAmount(t *testing.T) {
 	_, err := applyDebit(1000, 0)
-	if err != nil { // wrong on purpose: should be err == nil
-		t.Fatalf("expected an error for zero amount, got %v", err)
+	if err == nil {
+		t.Fatal("expected an error for zero amount")
 	}
 }
 
