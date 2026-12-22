@@ -86,3 +86,7 @@ then `make db-up`. `govulncheck` is not installed yet; Day 1 installs it with
   `ap-southeast-1`. Read-only CLI profile `agent-readonly` exists for Claude.
 - Neovim (after v0.1.0): keep nvim-dap-ui and fix the Go debugger cases that still break
   (no switch to nvim-dap-view). Go debugging happens in VS Code until then.
+- tmux (after v0.1.0): fold a pane to a thin strip and expand it again without closing it,
+  so several panes fit in one window. A folded pane should show a clean label such as its
+  number, not the squeezed prompt. Screenshots: `~/Pictures/screen-shorts/Screenshot
+  2026-12-22 at 18.50.11.png` and `18.53.24.png`.
