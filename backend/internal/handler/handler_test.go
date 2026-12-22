@@ -73,9 +73,6 @@ func TestHealth_ReturnsOK(t *testing.T) {
 }
 
 func TestReady_DependsOnDatabase(t *testing.T) {
-	// todo: my task day 1 exercise to do for
-	// t.Skip("TODO(you): Day 2 exercise. Remove this line, run `make test`, then implement Ready in health.go")
-
 	tests := []struct {
 		name       string
 		pingErr    error

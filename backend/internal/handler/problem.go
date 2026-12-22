@@ -20,10 +20,9 @@ type Problem struct {
 
 // Stable error codes shared by every handler.
 const (
-	CodeNotFound       = "not_found"
-	CodeInternal       = "internal_error"
-	CodeUnavailable    = "unavailable"
-	CodeNotImplemented = "not_implemented"
+	CodeNotFound    = "not_found"
+	CodeInternal    = "internal_error"
+	CodeUnavailable = "unavailable"
 )
 
 // writeProblem sends a Problem Details response and stops the handler chain.
