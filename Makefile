@@ -10,7 +10,7 @@ DATABASE_URL ?= postgres://ledgerflow:ledgerflow@localhost:5432/ledgerflow?sslmo
 # Pass the settings the server reads (internal/config) to every command.
 export PORT APP_ENV DATABASE_URL
 
-.PHONY: dev watch build test lint vuln check generate tidy db-up db-down migrate-up migrate-down
+.PHONY: dev watch build test debug lint vuln check generate tidy db-up db-down migrate-up migrate-down
 
 dev: ## Run the API on the host (Postgres must be up: make db-up)
 	cd $(BACKEND) && go run ./server
@@ -23,6 +23,13 @@ build: ## Compile the server binary to backend/bin/server
 
 test: ## Run all Go tests
 	cd $(BACKEND) && go test ./...
+
+# Debug target: package path inside backend/ (default ./server), e.g. make debug FILE=./internal/service
+FILE ?= ./server
+DEBUG_ADDR ?= 127.0.0.1:2345
+
+debug: ## Start Delve headless on :2345, then attach from nvim (<leader>dC). Test pkg: make debug FILE=./internal/service TEST=1
+	cd $(BACKEND) && dlv $(if $(TEST),test,debug) $(FILE) --headless --listen=$(DEBUG_ADDR) --api-version=2 --accept-multiclient
 
 lint: ## Run golangci-lint (formatters + linters, config in backend/.golangci.yml)
 	cd $(BACKEND) && golangci-lint fmt --diff && golangci-lint run ./...
