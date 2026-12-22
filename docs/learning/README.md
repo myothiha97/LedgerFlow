@@ -9,6 +9,13 @@ Start here to find a note. Agents keep this page up to date (rules: `AGENTS.md`,
   why `package handler` inside `gen/` breaks the build
 - [Reading variables in the debugger](go/debugging.md): why a paused variable can show
   garbage, and where to pause in a table test
+- [Linting and doc comments](go/linting-and-doc-comments.md): Staticcheck `ST1000` and
+  `ST1020`, `doc.go`, and why `make generate` does not add comments
+
+## Tooling
+
+- [ESLint basics](tooling/eslint-basics.md): rules, plugins and presets, config
+  formats, custom rules, compared with Go linting
 
 ## Daily notes
 

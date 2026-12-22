@@ -121,3 +121,8 @@ Exercise test check
   Ready without timeout -> FAIL (status = 503, want 200)
   Ready with timeout    -> ok
 ```
+
+## Also learned
+
+- Fixed `ST1000` with `gen/doc.go`: [Go linting and doc comments](go/linting-and-doc-comments.md).
+- Curiosity side note on the JS/TS equivalent: [ESLint basics](tooling/eslint-basics.md).
