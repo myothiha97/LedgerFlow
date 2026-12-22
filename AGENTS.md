@@ -23,8 +23,8 @@ pressure. Consistency matters more than compensating with a very large session.
 
 ## Session Protocol
 
-`start` and `start session` begin a focused LedgerFlow session. `stop`, `end`, and
-`stop session` end it.
+`start` and `start session` begin a focused LedgerFlow session. `stop`, `end`,
+`stop session`, and `end session` end it.
 
 When a session starts:
 
@@ -37,14 +37,22 @@ When a session starts:
 4. Explain only the Go or backend concept needed for the immediate step.
 5. Build the day's work, leaving the owner the day's exercise (see Momentum Mode).
 6. Verify quickly with the smallest useful test, build, request, or database check.
-7. End with exactly these handoff fields: `Completed`, `Next`, and `Blocked by`.
+7. End with exactly these handoff fields: `Completed`, `Next`, and `Blocked by`. At
+   session end, the `Notes` line comes before them.
 
 Choose work that can produce visible evidence in about 25 minutes when possible. A
 normal session may continue for 60 to 90 minutes, but never create pressure to repay
 lost time. Do not present a large roadmap unless explicitly requested.
 
-When a session ends, update `backend/SESSION_STATE.md` and write the day lesson
-described in Momentum Mode. Do not store a transcript.
+When a session ends:
+
+1. Update `backend/SESSION_STATE.md` and write the day lesson described in Momentum Mode.
+   Do not store a transcript.
+2. Review the whole conversation for lessons not saved yet, save them, and tidy the notes
+   (rules in Learning and Feedback Loop).
+3. Report the notes in one line before the handoff fields, for example
+   `Notes: 1 added, 2 updated (go/debugging.md, days/day-02.md)`. If nothing was worth
+   saving, say `Notes: nothing new to save`. Never invent a lesson to fill the line.
 
 ## Anti-Procrastination and Scope Control
 
@@ -83,6 +91,32 @@ Treat LedgerFlow as the owner's Go and backend course. For unfamiliar concepts:
    why.
 4. Run a fast check and show the evidence.
 5. Name one reusable lesson, then continue building.
+
+Proactively save reusable lessons from LedgerFlow conversations in `docs/learning/`.
+Decide what is worth recording without waiting for the owner to ask. Capture mental
+models, language rules and conventions, reasons for design choices, and debugging
+lessons that are likely to recur. Update existing notes when possible. Add day-specific
+lessons to the current day note and link a topic note when it will be useful across
+sessions. Skip transcripts and routine details.
+
+- Topic notes go in `docs/learning/<topic>/<name>.md` (for example
+  `go/package-naming.md`). Check for an existing note first, and link new ones from the
+  current day note.
+- Keep a note to about one page of simple English: the idea, a real LedgerFlow example,
+  what to do, and one or two sources. Separate what Go enforces from what is convention.
+  Save only facts you have checked.
+- "Save this to learning note" means: review the conversation, choose what is worth
+  keeping, and save it. Do not ask which parts.
+- After saving, say in one line what was saved and where.
+- `docs/learning/README.md` is the index: one line per topic note. Read it before
+  writing, and update it after.
+- Update an existing note before creating a new one. Create a file only for a truly new
+  topic. Keep folders one level deep with broad names (`go/`, `backend/`, `database/`,
+  `devops/`).
+- A day note is not edited after its day ends. If a topic note grows past about one
+  page, shorten it first, and split it only if it covers two topics.
+- At the end of each session, tidy the notes: merge duplicates, fix outdated facts, and
+  update the index. Ask before deleting a whole note.
 
 Prefer short build-and-check cycles over long explanations. Good feedback includes a
 passing unit test, a real HTTP response, a successful database query, a compile error
