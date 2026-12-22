@@ -6,8 +6,8 @@
   and reports every problem at once. `APP_ENV` defaults to `prod` (fail closed).
 - `internal/store/postgres.go`: opens a `pgxpool` and pings it, so the app refuses to
   start without a database.
-- `internal/handler`: Problem Details errors, request ID, `slog` request logging, panic
-  recovery, `GET /healthz`, a `GET /readyz` stub (your exercise), and a JSON 404.
+- `internal/handler` provides Problem Details errors, request IDs, `slog` request
+  logging, panic recovery, `GET /healthz`, `GET /readyz`, and a JSON 404.
 - `server/main.go`: wiring only. Server timeouts and graceful shutdown on Ctrl+C or
   `SIGTERM`.
 - Verify gate: `backend/.golangci.yml`, `govulncheck`, and `make check`.
@@ -63,7 +63,7 @@ waits up to 10 seconds for running requests to finish.
 - `context.WithTimeout` and why every I/O call takes a context:
   https://go.dev/blog/context
 
-## Your exercise: `GET /readyz`
+## Completed exercise: `GET /readyz`
 
 Open `backend/internal/handler/health.go` and replace the body of `Ready`:
 
@@ -75,8 +75,8 @@ Open `backend/internal/handler/health.go` and replace the body of `Ready`:
    error text in the response.
 5. Delete the now-unused `CodeNotImplemented` constant.
 
-Done means: `make check` passes with the test unskipped. With `make dev` running,
-`curl -i localhost:8080/readyz` gives 200. After `docker compose stop db` it gives 503.
+Completion check: `make check` passes with the test enabled. With the app running,
+`/readyz` gives 200 while PostgreSQL is reachable and 503 after PostgreSQL stops.
 
 Hint: the test's fake database fails if the context has no deadline. That is how it
 checks your timeout.
@@ -101,6 +101,50 @@ checks your timeout.
 1. Why does `/healthz` stay 200 when the database is down?
 2. Why does `main` call `run()` instead of doing the work itself?
 3. Why does `RequestID` ignore an `X-Request-ID` header sent by the client?
+
+## Reading a vulnerability scan
+
+Tests check the behavior we expect from LedgerFlow. `govulncheck` separately checks
+known vulnerabilities in the Go standard library and modules. Its example traces
+show paths through called functions. A trace can start in our code without showing
+that a request met every condition that triggers the bug.
+
+For a standard-library fix, update the Go toolchain. For a module fix, update that
+module in `go.mod`. A single advisory can cover both, as happened with Go's HTTP/2
+trailer handling in Go 1.26 and `golang.org/x/net`.
+[Go vulnerability report](https://pkg.go.dev/vuln/GO-2026-7052)
+
+On 2026-12-22, `make check` passed with Go 1.26.12 and `x/net` v0.64.0.
+`govulncheck` reported `No vulnerabilities found.`
+
+## Smoke test with PostgreSQL (2026-12-22)
+
+Docker Compose gives the project a repeatable PostgreSQL setup. LedgerFlow connects
+over TCP using the host and port in `DATABASE_URL`. The host identifies the machine
+and the port identifies the listening service on that machine. The API listens on
+its own port for HTTP requests.
+
+1. **Give the app a real database.** `mktemp -d` creates a separate data directory
+   for the test. `initdb` prepares the PostgreSQL files, `pg_ctl start` launches
+   PostgreSQL on `127.0.0.1:55432`, and `createdb` asks it to create `ledgerflow`.
+2. **Start the app while the database is available.** `make dev` starts LedgerFlow.
+   `DATABASE_URL` points it at the test database, and `PORT` tells it where to listen
+   for HTTP. LedgerFlow pings PostgreSQL before starting its HTTP server.
+3. **Change only the database's availability.** `curl -i` shows the HTTP status,
+   headers, and body. Take a `/readyz` reading, use `pg_ctl stop` to stop the test
+   database, then call both endpoints again. Keeping LedgerFlow running isolates
+   the effect of losing the database after startup.
+
+Verified with a temporary local PostgreSQL 17 instance on port 55432 because Docker
+Desktop could not launch. LedgerFlow listened on port 41881.
+
+- PostgreSQL running: `/readyz` returned `200` with `{"status":"ready"}`.
+- PostgreSQL stopped: `/readyz` returned `503` with code `unavailable`.
+- PostgreSQL stopped: `/healthz` still returned `200`.
+
+The final check repeated these responses on a fresh test instance. Migration
+`0001_init` applied, rolled back, and applied again successfully before the smoke
+test.
 
 ## Verify gate (2026-10-22)
 

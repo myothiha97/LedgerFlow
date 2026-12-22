@@ -4,6 +4,14 @@ Two different tools check your Go code. The compiler decides if it builds. Linte
 such as Staticcheck decide if it follows good style. Warnings like `ST1000` come from
 Staticcheck, which gopls runs in the editor. The compiler never sees them.
 
+## Formatting from the terminal
+
+From `backend/`, `golangci-lint fmt server/main.go` applies formatting in place and
+can finish quietly. Use `git diff -- server/main.go` to see what changed, or run
+`golangci-lint fmt --diff server/main.go` to preview changes without writing them.
+`make check` uses the diff mode so it can flag formatting changes before it runs
+the later checks.
+
 ## Doc comments
 
 A doc comment is a normal comment placed directly above a declaration, with no blank
