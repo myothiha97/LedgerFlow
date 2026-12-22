@@ -73,7 +73,8 @@ func TestHealth_ReturnsOK(t *testing.T) {
 }
 
 func TestReady_DependsOnDatabase(t *testing.T) {
-	t.Skip("TODO(you): Day 1 exercise. Remove this line, run `make test`, then implement Ready in health.go")
+	// todo: my task day 1 exercise to do for
+	// t.Skip("TODO(you): Day 2 exercise. Remove this line, run `make test`, then implement Ready in health.go")
 
 	tests := []struct {
 		name       string
@@ -218,9 +219,11 @@ func TestLogger_ServerErrorLogsAtErrorLevel(t *testing.T) {
 		Level  string `json:"level"`
 		Status int    `json:"status"`
 	}
+
 	if err := json.Unmarshal(bytes.TrimSpace(buf.Bytes()), &entry); err != nil {
 		t.Fatalf("decode log line %s: %v", buf.String(), err)
 	}
+
 	if entry.Level != "ERROR" || entry.Status != http.StatusInternalServerError {
 		t.Errorf("log entry = %+v, want level ERROR and status 500", entry)
 	}
