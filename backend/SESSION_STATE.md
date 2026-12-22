@@ -84,3 +84,5 @@ then `make db-up`. `govulncheck` is not installed yet; Day 1 installs it with
   review progress and architecture, continue an advanced Go tutorial.
 - AWS track after v0.1.0: $1000 Activate credits expire 2027-04-30, main region
   `ap-southeast-1`. Read-only CLI profile `agent-readonly` exists for Claude.
+- Neovim (after v0.1.0): keep nvim-dap-ui and fix the Go debugger cases that still break
+  (no switch to nvim-dap-view). Go debugging happens in VS Code until then.
