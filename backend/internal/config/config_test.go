@@ -42,7 +42,6 @@ func TestLoad_Valid(t *testing.T) {
 			setEnv(t, tt.env)
 
 			got, err := Load()
-
 			if err != nil {
 				t.Fatalf("Load() error = %v", err)
 			}
