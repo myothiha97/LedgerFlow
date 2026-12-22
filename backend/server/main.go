@@ -5,9 +5,6 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"ledgerflow/backend/internal/config"
-	"ledgerflow/backend/internal/handler"
-	"ledgerflow/backend/internal/store"
 	"log/slog"
 	"net/http"
 	"os"
@@ -15,6 +12,10 @@ import (
 	"strconv"
 	"syscall"
 	"time"
+
+	"ledgerflow/backend/internal/config"
+	"ledgerflow/backend/internal/handler"
+	"ledgerflow/backend/internal/store"
 
 	"github.com/gin-gonic/gin"
 )
