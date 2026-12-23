@@ -35,7 +35,7 @@ When a session starts:
 3. Keep attention on this order: current objective, small implementation step, verify,
    next step.
 4. Explain only the Go or backend concept needed for the immediate step.
-5. Build the day's work, leaving the owner the day's exercise (see Momentum Mode).
+5. Build the day's work, leaving the owner the day's core pieces (see Momentum Mode).
 6. Verify quickly with the smallest useful test, build, request, or database check.
 7. End with exactly these handoff fields: `Completed`, `Next`, and `Blocked by`. At
    session end, the `Notes` line comes before them.
@@ -126,8 +126,8 @@ Keep the work interesting through visible progress, not extra scope. Use realist
 LedgerFlow examples such as balances, accounts, categories, and transactions. Avoid
 sending the owner to broad tutorials when the concept can be learned while building.
 
-In Momentum Mode the agent writes most code and leaves one concept-rich exercise per
-day. Never leave the repository broken merely to create a learning exercise.
+In Momentum Mode the owner writes the day's core pieces by hand and the agent writes the
+rest. Never leave the repository broken merely to create a learning exercise.
 
 ### Momentum Mode (active from 2026-10-21)
 
@@ -135,17 +135,26 @@ The owner lost momentum after a long, hard period and is rebuilding it. Until v0
 ships, follow `docs/development-plan/10-day-plan.md`. It replaces the discovery-first
 coaching and the B1 to F7 gate order that were used before.
 
-- The agent writes about 90% of the code, backend and frontend, following the plan's
-  "Engineering standards" section. The owner writes about 10% as the day's exercise.
-- Mark the exercise in code with `TODO(you)`. The stub must compile and fail clearly
-  (for example a "not implemented" error or a skipped test), so the repo stays green.
-- Pick exercises that are small and concept-rich: one rule, one query, one handler, or
-  one test case. Never boilerplate.
-- When the owner sends the exercise, review it: what is correct, what must change, why.
+- **Split (changed 2026-12-24, from Day 2):** the owner writes the day's one or two core
+  pieces, about 30 to 40% of the backend code. The agent writes the setup, repetitive
+  code, most tests, and all of the frontend, following the plan's "Engineering
+  standards" section. Reason: with a 90/10 split Day 1 shipped fast, but the owner could
+  not fully explain it.
+- **The owner goes first on core pieces.** The owner decides the functions, inputs, and
+  errors, and starts from an empty file or function. Do not write a stub, a solution, or
+  a finished design for a core piece. Name the piece, its rules, and its "done means".
+  The agent's own code must compile and pass tests without it.
+- **Give hints, not solutions,** until the owner's version works or the owner clearly
+  asks for the solution. After about 15 minutes stuck, give a stronger hint.
+- **Review like a teacher.** The owner runs the code, then sends it with a 3 to 5
+  sentence explanation. Do not edit the owner's code. Say what is correct, what is wrong,
+  and why, point to the line, correct any wrong idea in the explanation, and end with two
+  questions. Add edge-case tests after the owner's version works.
+- Never pick boilerplate as a core piece.
 - At the end of each day, write a short lesson to `docs/learning/days/day-NN.md` and
   give a brief version in chat. Cover: what was built, how it works, patterns or design
   used (only if used), backend skills practiced, where to learn more (one or two focused
-  links), and the exercise with its "done means". Keep it short and beginner friendly.
+  links), and the core pieces with their "done means". Keep it short and beginner friendly.
 - Follow the plan's "Daily build and verify loop" every day: ground uncertain APIs and
   best practices in official docs or a web search, review each day's diff with up to
   three fresh-context sub agents (correctness, security and best practices, tests), fix

@@ -23,17 +23,19 @@ outside BRD Section 4 "Included" is added as a product feature.
 
 - Backend is the focus. Days 1 to 9 are backend. Day 10 builds the frontend, written fully
   by Claude, with every screen the BRD requires.
-- Claude writes about 90% of the code. The owner writes about 10% as a daily exercise.
+- From Day 2 the owner writes the day's one or two core pieces by hand, about 30 to 40% of
+  the backend code. The agent writes the rest. If an agent line below overlaps a core
+  piece, the core piece belongs to the owner. (Changed 2026-12-24. Day 1 used 90/10.)
 - One day means one session, not one calendar day. Skipping a calendar day is fine.
 - If a day overflows, the rest rolls over to the next session. Scope does not grow.
 - The repository stays green at the end of every day: build, vet, and tests pass.
-- Exercises are red-to-green. Claude writes the failing test first and marks it
-  `t.Skip("TODO(you): ...")`, next to a stub marked `TODO(you)` that compiles and returns a
-  clear "not implemented" error. You remove the skip, watch it fail, and make it pass.
-  Nothing is broken while the exercise waits.
+- The owner designs and writes core pieces first, without a stub or a ready-made test. The
+  agent gives hints, reviews the code and the owner's explanation without editing the
+  code, and adds edge-case tests once the owner's version works. The full rules are in
+  `AGENTS.md`, "Momentum Mode". The agent's own code stays green while a core piece waits.
 - At the end of each day Claude writes a short lesson to `docs/learning/days/day-NN.md`:
   what was built, how it works, patterns used (only if used), backend skills practiced,
-  where to learn more, the exercise, and 2 or 3 quick recall questions about earlier days.
+  where to learn more, the core pieces, and 2 or 3 quick recall questions about earlier days.
   Recalling from memory on later days is what makes the learning stick.
 - Hard bugs use the `diagnosing-bugs` skill in `.agents/skills/`: first build a command
   that fails on the bug, then shrink it, list 3 to 5 testable guesses, and add a
@@ -50,8 +52,9 @@ Every day runs these steps in order. A day is not done until step 5 has evidence
 
    or best practice is uncertain, check official docs or the web first. Do not guess.
 
-2. **Build.** Claude implements the day's work, inner layers first: migration, domain,
-   store, service, handler, wiring. Independent parts may be built by parallel sub agents.
+2. **Build.** The agent implements everything except the owner's core pieces, inner layers
+   first: migration, domain, store, service, handler, wiring. Independent parts may be
+   built by parallel sub agents.
 3. **Review with fresh eyes.** Up to three sub agents, started without the builder's
    context, review the diff in parallel. Each one verifies its claims against official
    docs or the web when unsure, and reports in under 400 words:
@@ -206,18 +209,21 @@ Testing and code quality
 ### Day 2: Auth rules without HTTP (AUTH-01)
 
 - Claude: auth domain types and errors, store adapter over `sqlc`, auth service (register,
-  login, logout, validate session), bcrypt hashing, random token plus SHA-256 hash, 30-day
+  logout, validate session), bcrypt hashing, random token plus SHA-256 hash, 30-day
   expiry, unit tests with a fake store.
-- You: write `normalizeEmail` (trim and lowercase) and add its table-driven test cases.
+- You (core): write `Login` in the auth service: find the user, check the password, create
+  the session, and return the same error for a wrong email and a wrong password. Also
+  write `normalizeEmail` (trim and lowercase) and its table-driven tests.
 - Done means: `make test` passes and covers duplicate email, wrong password, and expired
   session.
 
 ### Day 3: Auth over HTTP (AUTH-01, AUTH-02)
 
-- Claude: register, login, and me handlers, session cookie, auth middleware that puts the
-  user ID in the request context, protected route group.
-- You: write the logout handler (call the service, clear the cookie), then run the full
-  register, login, me, logout flow with `curl`.
+- Claude: register, login, and me handlers, session cookie, protected route group.
+- You (core): write the auth middleware that reads the cookie, validates the session, and
+  puts the user ID in the request context. Also write the logout handler
+  (call the service, clear the cookie), then run the full register, login, me, logout
+  flow with `curl`.
 - Done means: `me` returns the user with a valid cookie and 401 without one or after
   logout.
 
@@ -228,8 +234,8 @@ Testing and code quality
 - Rules: types from D1, currency from D2, current balance starts equal to the starting
   balance, editing the starting balance recalculates the current balance, name is always
   editable, archived accounts leave the active list but stay readable.
-- You: write the D4 archive rule in the service (block when balance is not zero) and its
-  test.
+- You (core): write create account in the service and handler, and the D4 archive rule in
+  the service (block when balance is not zero) with its test.
 - Done means: a second user gets 404 for the first user's account, and money keeps 4
   decimal places through SQL, Go, and JSON.
 
@@ -238,7 +244,8 @@ Testing and code quality
 - Claude: migration `0003_categories`, store, service, handlers for list, create, edit, and
   archive, optional color and icon, normalized unique name per user and type, starter
   categories (D3) created inside the register transaction.
-- You: write the `sqlc` SQL query that lists active categories by user and type.
+- You (core): write list active categories by user and type through every layer: the
+  `sqlc` query, store, service, and handler.
 - Done means: a new user sees the starter categories, cannot see another user's, and an
   archived category leaves the active list but stays readable.
 
@@ -253,8 +260,9 @@ Testing and code quality
 - Now that transactions exist, also lock these (BRD §10): account type and currency cannot
   change once the account has transactions, and category type cannot change once the
   category has transactions.
-- You: write the domain function that turns a transaction type and amount into a balance
-  effect (income adds, expense subtracts), plus its unit test.
+- You (core): write the domain function that turns a transaction type and amount into a
+  balance effect (income adds, expense subtracts) with its unit test, and create
+  transaction in the service, using the agent's database transaction helper.
 - Done means: create and delete change the account balance, and a forced error rolls back
   everything.
 
@@ -266,7 +274,8 @@ Testing and code quality
   history.
 - The BRD §6.2 example is a test: start 1,000, expense 200 gives 800, edit to 150 gives
   850, delete gives 1,000.
-- You: add the "move transaction to another account" case to the test matrix.
+- You (core): write the reverse-then-apply edit for one account, and the "move transaction
+  to another account" test case. The agent adds the lock order for two accounts.
 - Done means: after create, edit amount, change type, move, and delete, every stored
   balance equals the recomputed balance.
 
@@ -284,8 +293,9 @@ Testing and code quality
   spending by expense category, every budget with status, and recent transactions for that
   month. Past totals include archived accounts and categories. Archived accounts are left
   out of the account summary. Totals are computed in SQL, not in Go loops.
-- You: write the status function (`safe`, `caution`, `high_risk`, `exceeded`) and its
-  boundary test cases (0, 70, 70.01, 90, 90.01, 100, 100.01).
+- You (core): write the status function (`safe`, `caution`, `high_risk`, `exceeded`) with
+  its boundary test cases (0, 70, 70.01, 90, 90.01, 100, 100.01), and the SQL query for
+  spending by expense category in a month.
 - Done means: editing, moving, or deleting a transaction moves budget status both up and
   down, and dashboard figures match direct SQL totals.
 
@@ -297,8 +307,8 @@ Testing and code quality
   Compose, multi-stage Dockerfile that runs as a non-root user, Compose service for the API,
   and a GitHub Actions workflow (format, vet, `go test -race` with a PostgreSQL service,
   `govulncheck`, image build).
-- You: write the test that sends the same `Idempotency-Key` twice and proves only one
-  transaction and one balance change exist.
+- You (core): write the multi-stage Dockerfile, and the test that sends the same
+  `Idempotency-Key` twice and proves only one transaction and one balance change exist.
 - Done means: a retried create is safe, the 6th fast wrong login gets `429`, one request
   shows as a trace in Jaeger, and CI is green.
 

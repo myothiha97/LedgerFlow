@@ -3,7 +3,8 @@
 ## Current Milestone
 
 v0.1.0 through the [10-day plan](../docs/development-plan/10-day-plan.md). Momentum Mode
-is active. The owner implements one exercise per day.
+is active. The owner writes the day's one or two core pieces by hand, and the agent
+writes the rest (split changed 2026-12-24, rules in `AGENTS.md`).
 
 ## Verified Completed
 
@@ -21,8 +22,9 @@ is active. The owner implements one exercise per day.
 ## Next Outcome
 
 Day 2 builds and tests the authentication service. Start with registration and
-duplicate-email behavior through a fake store. The owner's exercise is to write
-`normalizeEmail` and its table-driven tests. HTTP routes are scheduled for Day 3.
+duplicate-email behavior through a fake store. The owner's core pieces are
+`Login`, and `normalizeEmail` with its table-driven tests. The agent does not write or
+stub them. HTTP routes are scheduled for Day 3.
 
 ## Blockers
 
