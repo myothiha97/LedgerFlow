@@ -279,6 +279,11 @@ When explaining technical topics, concepts, code, architecture, or logic:
 - Avoid unnecessary jargon. Explain necessary technical terms in plain language.
 - Answer the exact question first, then explain important details step by step.
 - Use small, practical examples when they improve understanding.
+- Choose the format and depth that fit the question and the owner's familiarity with
+  the topic. A direct answer can be a short paragraph. For a procedure, numbered
+  steps with bold purpose statements can help the reader scan. Keep runnable snippets
+  near the relevant explanation, and use a small diagram when it makes a flow easier
+  to understand.
 - Keep explanations concise but complete.
 - Avoid long introductions, repeated information, and unrelated details.
 - Prefer short paragraphs and focused sections. Add headings only when needed.
